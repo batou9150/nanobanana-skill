@@ -25,7 +25,7 @@ from pathlib import Path
 from google import genai
 from google.genai import types
 
-DEFAULT_MODEL = "gemini-nano-banana-2.1"
+DEFAULT_MODEL = "gemini-nano-banana-3"
 OUTPUT_DIR = Path("nanobanana-output")
 API_KEY_VARS = (
     "NANOBANANA_API_KEY",
@@ -58,7 +58,7 @@ ASPECT_RATIOS = (
     "16:9",
     "21:9",
 )
-RESOLUTIONS = ("512", "1K", "2K", "4K")
+RESOLUTIONS = ("512", "1K", "2K", "4K", "8K")
 THINKING_LEVELS = ("minimal", "medium", "high")
 
 VARIATION_SUFFIXES = {
@@ -434,12 +434,12 @@ def add_image_config_args(parser: argparse.ArgumentParser) -> None:
         "--resolution",
         choices=RESOLUTIONS,
         default="2K",
-        help="Output resolution: 512, 1K, 2K, 4K (default: 2K).",
+        help="Output resolution: 512, 1K, 2K, 4K, 8K (default: 2K).",
     )
     parser.add_argument(
         "--thinking",
         choices=THINKING_LEVELS,
-        help="Thinking level: minimal, medium, high (default: model's own, medium on gemini-nano-banana-2.1).",
+        help="Thinking level: minimal, medium, high (default: model's own, medium on gemini-nano-banana-3).",
     )
 
 
